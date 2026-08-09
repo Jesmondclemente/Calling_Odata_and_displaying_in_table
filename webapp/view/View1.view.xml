@@ -1,0 +1,94 @@
+<mvc:View controllerName="project1123.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:smartField="sap.ui.comp.smartfield"
+    xmlns:form="sap.ui.layout.form">
+    <Page id="page" title="{i18n>title}">
+		<subHeader>
+			<OverflowToolbar id="_IDGenOverflowToolbar">
+				<SearchField id="_IDGenSearchField" 
+                liveChange=".onSearch" width="10%" 
+                />
+			</OverflowToolbar>
+		</subHeader>
+        <content>       
+
+		<smartForm:SmartForm id="smartFormColumn">
+			<smartForm:layout>
+				<smartForm:ColumnLayout id="_IDGenColumnLayout1" columnsM="2" columnsL="3" columnsXL="4"/>
+			</smartForm:layout>
+			<smartForm:Group id="_IDGenGroup" title="">
+				<smartForm:GroupElement id="_IDGenGroupElement" label="Customer ID">
+					<!-- <smartField:SmartField id="_IDGenSmartField" maxLength="5" importance="High"/> -->
+				<Input id="custid" editable="false"></Input>
+                </smartForm:GroupElement>
+				<smartForm:GroupElement id="_IDGenGroupElement1" label="Customer Name">
+					<smartField:SmartField id="_IDGenSmartField1" textLabel=""  importance="Medium"/>
+				</smartForm:GroupElement>
+				<smartForm:GroupElement id="_IDGenGroupElement2" label="Contact">
+					<smartField:SmartField id="_IDGenSmartField2" textLabel="" maxLength="10" importance="Medium"/>
+				</smartForm:GroupElement>
+			</smartForm:Group>
+			</smartForm:SmartForm>
+
+			<t:Table id="table1"
+                rows="{/Customers}"
+				selectionMode="MultiToggle">
+				<t:extension>
+					<OverflowToolbar id="_IDGenOverflowToolbar2" style="Clear">
+						<Title id="title" text="Products"/>
+						<ToolbarSpacer id="_IDGenToolbarSpacer"/>
+						<Button id="getSelectedIndicesButton"
+							icon="sap-icon://accept" 
+                            text="Submit"   						
+							press=".getSelectedIndices"
+                            type="Accept"/>
+                        <Button id="cancel"
+                        text="Cancel"
+                        type="Reject"
+                        icon="sap-icon://reject"></Button>    
+                        </OverflowToolbar>
+                    </t:extension>
+				<t:columns>
+					<t:Column id="_IDGenColumn1" width="11rem">
+						<Label id="_IDGenLabel" text="Customer ID" />
+						<t:template>
+							<Text id="_IDGenText" text="{CustomerID}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					<t:Column id="_IDGenColumn4" width="11rem">
+						<Label id="_IDGenLabe4" text="Customer Name" />
+						<t:template>
+							<Text id="_IDGenText4" text="{CompanyName}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					
+					<t:Column id="_IDGenColumn5" width="11rem">
+						<Label id="_IDGenLabe5" text="Contact Name" />
+						<t:template>
+							<Text id="_IDGenText5" text="{ContactName}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					
+					<t:Column id="_IDGenColumn6" width="11rem">
+						<Label id="_IDGenLabe6" text="Address" />
+						<t:template>
+							<Text id="_IDGenText6" text="{Address}" wrapping="false" />
+						</t:template>
+					</t:Column>
+					
+					<t:Column id="_IDGenColumn7" width="11rem">
+						<Label id="_IDGenLabe7" text="City" />
+						<t:template>
+							<Text id="_IDGenText7" text="{parts: [{path: 'City'}, {path: 'Region'}], 
+                            formatter: '.formatCityRegion' }" wrapping="false" />
+						</t:template>
+					</t:Column>
+
+                    </t:columns>                
+                </t:Table>                            
+        </content>
+    </Page>
+</mvc:View>
